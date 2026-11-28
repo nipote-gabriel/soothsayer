@@ -45,3 +45,6 @@ logs/
 /tmp/
 temp/
 .vercel
+
+# Vite build output (Vercel builds it)
+dist/

@@ -1,87 +1,56 @@
 # Soothsayer
 
-A super-minimal, mobile-optimized web app for playing the bluffing party game Soothsayer (inspired by Wise & Otherwise) with friends on their phones.
+A mobile-first party game of forgotten proverbs and artful lies. Play at **[soothsayergame.com](https://www.soothsayergame.com)**.
 
-## Quick Start
+Each round one player, the **Reader**, picks an obscure old saying and reads out the first half. Everyone else secretly writes an ending convincing enough to pass for the real thing. Then players take turns guessing which ending is true.
 
-1. **Install dependencies:**
-   ```bash
-   npm run install:all
-   ```
+## Scoring
 
-2. **Start both client and server:**
-   ```bash
-   npm run dev
-   ```
+- **+2** for choosing the true ending
+- **+2** for every player fooled by your ending (identical endings share the points)
+- **+5** for writing the true ending word for word
+- **+3** to the Reader if nobody finds the truth
 
-3. **Open the game:**
-   - Client runs on `http://localhost:5173`
-   - Server runs on `ws://localhost:3001`
+First to **20 points** wins. 3–8 players.
 
-## How to Play
+## Modes
 
-### Setup
-- Players join by entering a nickname and picking an emoji avatar
-- Create or join a lobby using a 3-digit code (000-999)
-- Supports 2-8 players per lobby
-- Choose between "Local" or "Remote" mode
+- **Play online**: everyone uses their own phone and joins with a 3-digit code or an invitation link (`/?join=123`).
+- **Pass & Play**: one device passed around the table. No server needed.
 
-### Game Flow
-1. **Phrase Selection**: Reader picks from random phrase options
-2. **Reading** (Local mode only): Reader reads the first half aloud
-3. **Writing**: All writers submit creative endings for the phrase
-4. **Reorder**: Reader arranges all answers (including the true one)
-5. **Selections**: Players take turns picking what they think is the true answer
-6. **Reveal**: Results are shown with scoring
-
-### Scoring
-- **+2 points**: Pick the true answer
-- **+1 point per vote**: Someone picks your bluff
-- **First to 10 points wins**
-
-## Features
-
-✅ **No authentication** - Just nickname + emoji  
-✅ **3-digit lobby codes** for easy joining  
-✅ **Mobile-optimized UI** with touch-friendly controls  
-✅ **Real-time gameplay** via WebSocket  
-✅ **150 hardcoded phrases** - no AI needed  
-✅ **Complete game flow** with all phases  
-✅ **Automatic timers** and turn management  
-✅ **Host controls** for managing lobbies  
-
-## Technical Stack
-
-- **Frontend**: React + Vite
-- **Backend**: Node.js + WebSocket (ws)
-- **Storage**: In-memory (no database)
-- **Styling**: Pure CSS with mobile-first design
-
-## Game Modes
-
-- **Local**: Includes a "Reader reads aloud" pause for in-person play
-- **Remote**: Skips reading phase for online play
-
-## Development
-
-- `npm run dev` - Start both client and server
-- `npm run dev:client` - Start only client (port 5173)  
-- `npm run dev:server` - Start only server (port 3001)
-- `npm run build` - Build client for production
-
-## Project Structure
+## Project layout
 
 ```
-├── client/          # React frontend
-│   ├── src/
-│   │   ├── App.jsx  # Main game component
-│   │   └── App.css  # Mobile-first styles
-│   └── package.json
-├── server/          # Node.js WebSocket server  
-│   ├── server.js    # Main server logic
-│   ├── phrases.js   # 150 hardcoded phrases
-│   └── package.json
-└── package.json     # Root scripts
+server/
+  engine.js    game rules, shared by the server AND the browser (Pass & Play)
+  sayings.js   the book of sayings (origin, first half, true ending, meaning)
+  server.js    WebSocket server: lobbies, sessions, reconnection
+src/
+  App.jsx          screen routing
+  useConnection.js WebSocket with automatic reconnect + session resume
+  Home.jsx, Lobby.jsx, GameView.jsx, LocalGame.jsx, components.jsx
+  styles.css       the parchment & candlelight theme
 ```
 
-That's it! Ready to play Wise & Otherwise with friends! 🎉
+### How lobbies stay reliable
+
+- Creating/joining gives each browser a private session token (kept in `localStorage`).
+- If a connection drops (phone locked, wifi blip, page reload) the player keeps their seat for **3 minutes** and is shown as "reconnecting". The browser reconnects automatically and resumes.
+- Leaving or being removed by the host takes effect immediately. If the host leaves, the next player becomes host. Empty lobbies are deleted.
+- Players who join mid-game are seated at the start of the next round.
+- If the Reader or the current voter goes offline, the host can skip them.
+- Each player only receives what they are allowed to see (no peeking at the true ending in dev tools).
+
+## Running locally
+
+```bash
+npm run install:all
+npm run dev:full      # game server on :3001 + Vite on :5173
+```
+
+## Deployment
+
+- **Website** (Vercel): builds with `npm run build`, serves `dist/`.
+- **Game server** (Render): root directory `server`, start command `npm start`. The site connects to `wss://soothsayer-server.onrender.com` by default. Set `VITE_WEBSOCKET_URL` in Vercel to point elsewhere.
+
+The website and the server must be deployed together, because the message format changed in this version.
