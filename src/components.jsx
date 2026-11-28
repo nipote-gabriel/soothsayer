@@ -165,6 +165,7 @@ export function RulesDialog({ onClose }) {
         <ul>
           <li><strong>+2</strong> for choosing the true ending</li>
           <li><strong>+2</strong> for every player fooled by your ending</li>
+          <li>You may choose your own ending to throw others off, but it scores nothing</li>
           <li><strong>+5</strong> for writing the true ending word for word</li>
           <li><strong>+3</strong> to the Reader if nobody finds the truth</li>
         </ul>

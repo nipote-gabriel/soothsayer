@@ -272,8 +272,8 @@ function advanceChooser(game) {
 export function vote(game, actorId, answerId) {
   requirePhase(game, 'voting')
   if (actorId !== game.chooserId) fail('It isn’t your turn to choose.')
-  const answer = game.answers.find((a) => a.id === answerId) || fail('That answer is not on the table.')
-  if (answer.authorIds.includes(actorId)) fail('You can’t choose your own ending.')
+  // Choosing your own ending is allowed as a bluff; it simply scores nothing.
+  game.answers.find((a) => a.id === answerId) || fail('That answer is not on the table.')
   game.selections.push({ playerId: actorId, answerId })
   advanceChooser(game)
 }
@@ -323,6 +323,15 @@ function finishVoting(game) {
   }
 
   for (const id of game.exactMatchIds) award(id, 5, 'Wrote the true ending word for word')
+
+  // A vote for your own ending is a legal bluff but earns nothing; say so at the reveal.
+  for (const v of votes) {
+    const own = game.answers.find((a) => a.id === v.answerId)?.authorIds.includes(v.playerId)
+    if (own && isSeated(game, v.playerId)) {
+      results[v.playerId] ??= { points: 0, reasons: [] }
+      results[v.playerId].reasons.push('Chose their own ending (+0)')
+    }
+  }
 
   if (votes.length && !votes.some((v) => v.answerId === truth.id)) {
     award(game.readerId, 3, 'Nobody found the true ending')

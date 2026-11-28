@@ -428,7 +428,6 @@ function VoteNow({ view, seat, actions }) {
             type="button"
             role="radio"
             aria-checked={picked === a.id}
-            disabled={a.mine}
             className={`answer-option${picked === a.id ? ' is-picked' : ''}${a.mine ? ' is-mine' : ''}`}
             onClick={() => setPicked(a.id)}
           >

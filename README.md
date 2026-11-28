@@ -10,6 +10,7 @@ Each round one player, the **Reader**, picks an obscure old saying and reads out
 - **+2** for every player fooled by your ending (identical endings share the points)
 - **+5** for writing the true ending word for word
 - **+3** to the Reader if nobody finds the truth
+- You may vote for your own ending as a bluff, but it scores nothing
 
 First to **20 points** wins. 3–8 players.
 
