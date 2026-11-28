@@ -566,7 +566,6 @@ textarea { resize: none; min-height: 96px; padding-bottom: 26px; line-height: 1.
   border-bottom: 1.5px dashed var(--ink-faint);
   color: var(--ink-faint);
 }
-.scroll-meaning { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(140, 106, 28, 0.35); font-size: 0.95rem; color: var(--ink-soft); font-style: italic; }
 
 .pager { display: grid; grid-template-columns: 50px 1fr 50px; align-items: center; gap: 8px; }
 .pager .btn { min-height: 44px; padding: 0; font-size: 1.5rem; }

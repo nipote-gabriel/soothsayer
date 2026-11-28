@@ -64,7 +64,7 @@ export function PlayerName({ player, children }) {
 }
 
 /** A saying displayed on a scroll. Pass `ending` to show it; `blank` for the guessing state. */
-export function Scroll({ saying, ending, blank = false, meaning, label }) {
+export function Scroll({ saying, ending, blank = false, label }) {
   if (!saying) return null
   return (
     <figure className="scroll">
@@ -77,7 +77,6 @@ export function Scroll({ saying, ending, blank = false, meaning, label }) {
           <span className="scroll-blank"> … </span>
         ) : null}
       </blockquote>
-      {meaning && <p className="scroll-meaning">{meaning}</p>}
     </figure>
   )
 }

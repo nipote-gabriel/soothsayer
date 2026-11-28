@@ -185,7 +185,7 @@ function Choosing({ view, isReader, reader, isHost, isOffline, seat, actions }) 
     <section className="phase">
       <h2>Choose a saying</h2>
       <p className="lede">Only you can see the true ending. Pick one nobody is likely to know.</p>
-      <Scroll saying={current} ending={current.trueEnding} meaning={current.meaning} />
+      <Scroll saying={current} ending={current.trueEnding} />
       <div className="pager">
         <Button variant="ghost" onClick={() => setIndex((index - 1 + options.length) % options.length)} aria-label="Previous saying">‹</Button>
         <span className="pager-dots" aria-label={`Saying ${index + 1} of ${options.length}`}>
@@ -467,7 +467,7 @@ function Reveal({ view, meId, isReader, isHost, seat, online, actions }) {
         <h2>The truth revealed</h2>
       )}
 
-      <Scroll saying={view.saying} ending={view.saying.trueEnding} meaning={view.saying.meaning} />
+      <Scroll saying={view.saying} ending={view.saying.trueEnding} />
 
       {myResult && <p className="banner banner-ok center">You scored +{myResult.points} this round</p>}
 
